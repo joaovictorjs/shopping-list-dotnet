@@ -1,11 +1,14 @@
 using Microsoft.EntityFrameworkCore;
 using ShoppingList.Contexts;
+using ShoppingList.UseCases;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("AppDbContext"))
 );
+
+builder.Services.AddScoped<ICreateUserUseCase, CreateUserUseCase>();
 
 var app = builder.Build();
 
