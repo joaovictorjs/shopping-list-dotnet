@@ -3,7 +3,7 @@ using ShoppingList.Contexts;
 using ShoppingList.UseCases;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi().AddControllers();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("AppDbContext"))
 );
@@ -20,4 +20,5 @@ using var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 await context.Database.MigrateAsync();
 
 app.UseHttpsRedirection();
+app.MapControllers();
 app.Run();
